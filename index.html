@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>موقعي الشخصي - اسمك</title>
+  <meta name="description" content="موقع سيرة ذاتية بسيط وقابل للتعديل" />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--text:#e6eef6}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071228 0%, #041024 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+    .container{max-width:980px;margin:32px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .avatar{width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:#021022}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:6px 0;color:var(--muted)}
+    nav{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+    nav a{padding:8px 12px;border-radius:8px;text-decoration:none;background:rgba(255,255,255,0.03);color:var(--text);font-size:14px}
+    main{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:18px}
+    .card{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px}
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.04);font-size:13px}
+    .projects li{margin-bottom:12px}
+    aside .contact-list{list-style:none;padding:0;margin:0}
+    aside .contact-list li{margin-bottom:8px}
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;background:var(--accent);color:#021022;font-weight:600}
+    .theme-toggle{margin-left:auto}
+    /* responsive */
+    @media (max-width:880px){main{grid-template-columns:1fr}header{flex-direction:row-reverse}
+      .avatar{width:72px;height:72px}
+    }
+    /* editable hint */
+    [contenteditable]:focus{outline:2px dashed rgba(6,182,212,0.25);outline-offset:4px}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar" id="avatar">SM</div>
+      <div>
+        <h1 contenteditable id="name">اسمك هنا</h1>
+        <p class="lead" contenteditable id="tag">طالب / مطور / مهندس — اكتب وصفاً موجزاً عنك</p>
+        <div class="small">قابل للتحرير — اضغط على النص لتعديله. التغييرات تُحفظ تلقائياً في متصفحك.</div>
+      </div>
+      <button class="btn theme-toggle" id="downloadBtn">تحميل النسخة</button>
+    </header>
+
+    <nav>
+      <a href="#about">نبذة</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#skills">المهارات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+
+    <main>
+      <section>
+        <article class="card" id="about">
+          <h2>نبذة عني</h2>
+          <p contenteditable id="aboutText">اكتب هنا فقرة قصيرة تُعرّف فيها عن نفسك، خبراتك، وما تود أن يعرفه الزائر.</p>
+        </article>
+
+        <article class="card" id="projects">
+          <h2>المشاريع</h2>
+          <ul class="projects" id="projectsList">
+            <li contenteditable>مشروع 1 — وصف مختصر.</li>
+            <li contenteditable>مشروع 2 — وصف مختصر.</li>
+          </ul>
+          <button class="btn" id="addProject">أضف مشروع</button>
+        </article>
+
+        <article class="card" id="skills">
+          <h2>المهارات</h2>
+          <div class="skills" id="skillsBox">
+            <span class="skill" contenteditable>HTML</span>
+            <span class="skill" contenteditable>CSS</span>
+            <span class="skill" contenteditable>JavaScript</span>
+          </div>
+          <div style="margin-top:10px"><small class="small">اضغط على أي كلمة لتعديلها أو حذفها.</small></div>
+        </article>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>معلومات التواصل</h3>
+          <ul class="contact-list">
+            <li contenteditable id="email">البريد: your@email.com</li>
+            <li contenteditable id="phone">الهاتف: 07xxxxxxxx</li>
+            <li contenteditable id="location">الموقع: مدينتك</li>
+          </ul>
+          <div style="margin-top:12px">
+            <a class="btn" id="downloadPdf" href="#">حفظ نسخة PDF</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>مشاركة</h4>
+          <p class="small">انسخ هذا الملف (index.html) وارفعة إلى استضافة مثل GitHub Pages أو Netlify.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>مصنوع بحب — عدل النص واضغط "تحميل النسخة" لتنزيل ملف HTML جاهز للرفع</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple autosave to localStorage for editable fields
+    const fields = ['name','tag','aboutText','email','phone','location'];
+    // also save innerHTML for lists and skills
+    const projectsList = document.getElementById('projectsList');
+    const skillsBox = document.getElementById('skillsBox');
+
+    function saveAll(){
+      const data = {};
+      fields.forEach(id=>{const el=document.getElementById(id); if(el) data[id]=el.innerHTML});
+      data.projects = projectsList.innerHTML;
+      data.skills = skillsBox.innerHTML;
+      localStorage.setItem('personal_site_data', JSON.stringify(data));
+    }
+
+    function loadAll(){
+      const raw = localStorage.getItem('personal_site_data');
+      if(!raw) return;
+      try{
+        const data=JSON.parse(raw);
+        fields.forEach(id=>{const el=document.getElementById(id); if(el && data[id]) el.innerHTML=data[id]});
+        if(data.projects) projectsList.innerHTML=data.projects;
+        if(data.skills) skillsBox.innerHTML=data.skills;
+      }catch(e){console.warn(e)}
+    }
+
+    // autosave on blur and input with debounce
+    let timeout;
+    function scheduleSave(){clearTimeout(timeout); timeout=setTimeout(saveAll,700)}
+    document.addEventListener('input', scheduleSave);
+    document.addEventListener('blur', saveAll, true);
+
+    // add project
+    document.getElementById('addProject').addEventListener('click', ()=>{
+      const li=document.createElement('li'); li.contentEditable='true'; li.textContent='مشروع جديد — اكتب وصفاً'; projectsList.appendChild(li); scheduleSave();
+    });
+
+    // download the current HTML as a file
+    function getCurrentHTML(){
+      // Take the full HTML from this document and serialize it
+      const doc = document.documentElement.cloneNode(true);
+      // remove script that would attempt to run when opened from file? keep small script to enable local editing
+      // We'll keep a trimmed inline script that handles autosave/download when opened normally
+      const scripts = doc.querySelectorAll('script');
+      scripts.forEach(s=>s.remove());
+      // Add a small script to re-enable autosave in the downloaded file
+      const newScript = doc.createElement('script');
+      newScript.textContent = `const fields=['name','tag','aboutText','email','phone','location'];
+      const projectsList = document.getElementById('projectsList');
+      const skillsBox = document.getElementById('skillsBox');
+      function saveAll(){const data={};fields.forEach(id=>{const el=document.getElementById(id); if(el) data[id]=el.innerHTML});data.projects=projectsList.innerHTML;data.skills=skillsBox.innerHTML;localStorage.setItem('personal_site_data',JSON.stringify(data));}
+      function scheduleSave(){clearTimeout(window._t); window._t=setTimeout(saveAll,700)}
+      document.addEventListener('input',scheduleSave); document.addEventListener('blur',saveAll,true);
+      document.getElementById('addProject')?.addEventListener('click',()=>{const li=document.createElement('li');li.contentEditable='true';li.textContent='مشروع جديد — اكتب وصفاً';projectsList.appendChild(li);scheduleSave();});
+      `;
+      doc.querySelector('body').appendChild(newScript);
+      return '<!doctype html>\n' + doc.outerHTML;
+    }
+
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const blob = new Blob([getCurrentHTML()], {type: 'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Download as PDF using print (user can choose save as PDF in print dialog)
+    document.getElementById('downloadPdf').addEventListener('click', (e)=>{
+      e.preventDefault(); window.print();
+    });
+
+    // set avatar initials from name
+    function setAvatar(){const name=document.getElementById('name').innerText.trim(); const parts=name.split(/\s+/).filter(Boolean); let initials='SM'; if(parts.length){initials=parts[0][0]; if(parts.length>1) initials+=parts[1][0]; initials=initials.toUpperCase()} document.getElementById('avatar').innerText=initials}
+
+    // update when name changes
+    document.getElementById('name').addEventListener('input', ()=>{setAvatar(); scheduleSave()});
+
+    // load on start
+    loadAll(); setAvatar();
+  </script>
+</body>
+</html>

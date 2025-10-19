@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Generator</title>
+</head>
+<body>
+  <h1>Create Your CV</h1>
+
+  <!-- ✅ Form (User يدخل بياناته هنا) -->
+  <form id="cvForm">
+    <label>Full Name:</label><br>
+    <input type="text" id="fullName" placeholder="Enter your name" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email" placeholder="Enter your email" required><br><br>
+
+    <label>Phone:</label><br>
+    <input type="text" id="phone" placeholder="Enter your phone"><br><br>
+
+    <label>Professional Title:</label><br>
+    <input type="text" id="title" placeholder="e.g. Web Developer"><br><br>
+
+    <label>About You:</label><br>
+    <textarea id="about" placeholder="Write a short summary about yourself"></textarea><br><br>
+
+    <button type="button" onclick="generateCV()">Generate CV</button>
+  </form>
+
+  <hr>
+
+  <!-- ✅ هنا تظهر السيرة الذاتية بعد ما المستخدم يضغط "Generate" -->
+  <section id="cvResult" style="display:none;">
+    <h2 id="nameResult"></h2>
+    <p id="titleResult"></p>
+    <p id="emailResult"></p>
+    <p id="phoneResult"></p>
+    <h3>About Me</h3>
+    <p id="aboutResult"></p>
+  </section>
+
+  <!-- ✅ JavaScript بسيط يعرض البيانات -->
+  <script>
+    function generateCV() {
+      document.getElementById('nameResult').textContent = document.getElementById('fullName').value;
+      document.getElementById('titleResult').textContent = document.getElementById('title').value;
+      document.getElementById('emailResult').textContent = "Email: " + document.getElementById('email').value;
+      document.getElementById('phoneResult').textContent = "Phone: " + document.getElementById('phone').value;
+      document.getElementById('aboutResult').textContent = document.getElementById('about').value;
+
+      document.getElementById('cvResult').style.display = "block";
+    }
+  </script>
+</body>
+</html>
